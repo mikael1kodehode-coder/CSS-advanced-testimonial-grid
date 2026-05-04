@@ -1,0 +1,182 @@
+/* Variables */
+
+:root {
+  /*  Primary */
+
+  --primary-color-light: hsl(260, 100%, 95%);
+  --primary-color-medium: hsl(264, 82%, 80%);
+  --primary-color-strong: hsl(263, 55%, 52%);
+
+  /* Neutral */
+
+  --neutral-white: hsl(0, 0%, 100%);
+  --neutral-grey-light: hsl(214, 17%, 92%);
+  --neutral-grey-medium: hsl(0, 0%, 81%);
+  --neutral-grey-strong: hsl(224, 10%, 45%);
+  --neutral-grey-very-strong: hsl(217, 19%, 35%);
+  --neutral-dark-blue: hsl(219, 29%, 14%);
+  --neutral-black: hsl(0, 0%, 7%);
+}
+
+/* Global Styling */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--neutral-grey-very-strong);
+
+  font-size: 13px;
+  font-family: "Barlow Semi Condensed", sans-serif;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+h2 {
+  font-family: "Barlow Semi Condensed", sans-serif;
+  font-weight: 600;
+}
+
+h3 {
+  font-weight: 600;
+}
+
+img {
+  border-radius: 100px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+img {
+  height: 100%;
+  width: auto;
+}
+
+/* Grid  */
+.container {
+  display: grid;
+  background-color: var(--neutral-grey-light);
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, auto);
+
+  grid-template-areas:
+    "daniel jonathan kira"
+    "jeanette patrick kira";
+
+  width: 100%;
+  padding: 100px;
+
+  /* max-width: 1440px; */
+  gap: 20px;
+}
+
+@media (max-width: 375px) {
+  .container {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+
+    grid-template-areas:
+      "daniel"
+      "jonathan"
+      "jeanette"
+      "patrick"
+      "kira";
+  }
+}
+
+@media (min-width: 1440px) {
+  .container {
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+}
+
+.testimonial {
+  display: flex;
+  flex-direction: column;
+
+  box-shadow: 5px 5px 10px var(--neutral-grey-strong);
+
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.testimonial-profile {
+  display: flex;
+  gap: 10px;
+}
+
+.testimonial-review {
+  margin: 10px;
+}
+
+/* Daniel */
+
+#daniel {
+  grid-area: daniel;
+  grid-column: span 2;
+  background-color: var(--primary-color-strong);
+  color: var(--primary-color-light);
+}
+#daniel img {
+  border: 2px solid var(--primary-color-medium);
+}
+#daniel p {
+  color: var(--primary-color-medium);
+}
+
+/* Jonathan */
+
+#jonathan {
+  grid-area: jonathan;
+  grid-column: span 1;
+  background-color: var(--neutral-grey-strong);
+  color: var(--neutral-white);
+}
+#jonathan p {
+  color: var(--neutral-grey-medium);
+}
+
+/* Jeanette */
+#jeanette {
+  grid-area: jeanette;
+  grid-column: span 1;
+  background-color: var(--neutral-white);
+  color: var(--neutral-black);
+}
+#jeanette p {
+  color: var(--neutral-grey-strong);
+}
+
+/* Patrick */
+#patrick {
+  grid-area: patrick;
+  grid-column: span 2;
+  background-color: var(--neutral-dark-blue);
+  color: var(--neutral-white);
+}
+#patrick p {
+  color: var(--neutral-grey-medium);
+}
+#patrick img {
+  border: 2px solid var(--primary-color-medium);
+}
+
+/* Kira */
+
+#kira {
+  grid-area: kira;
+  grid-column: span 1;
+  background-color: var(--neutral-white);
+  color: var(--neutral-black);
+}
+
+#kira p {
+  color: var(--neutral-grey-strong);
+}
